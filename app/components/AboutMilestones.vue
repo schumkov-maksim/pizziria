@@ -154,17 +154,9 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-$red:        #c0392b;
-$white:      #ffffff;
-$dark:       #111111;
-$muted:      #777777;
-$border:     #e8e0d5;
-$text:       #222222;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
 
 // ── Section — WHITE background ────────────────────────────────
 .milestones {
-  padding: 7rem 0 6rem;
   background: $white;
   overflow: hidden;
   position: relative;
@@ -175,7 +167,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   inset: 0;
   background:
     radial-gradient(ellipse 60% 50% at 50% 0%, rgba(192, 57, 43, .04) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 30% at 90% 80%, rgba(230, 126, 34, .03) 0%, transparent 60%);
+    radial-gradient(ellipse 40% 30% at 90% 80%, rgba(212, 160, 23, .03) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -186,7 +178,6 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   grid-template-columns: repeat(5, 1fr);
   gap: 1.5rem;
   padding-top: 5rem;
-  margin-top: 3rem;
 }
 
 // ── Spine — horizontal line ───────────────────────────────────
@@ -205,7 +196,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 .milestones__spine-fill {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, $red 0%, #e67e22 100%);
+  background: linear-gradient(90deg, $red 0%, $gold 100%);
   transform-origin: left;
   transform: scaleX(0);
   transition: transform 1.4s cubic-bezier(.4, 0, .2, 1);
@@ -286,7 +277,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 .milestone__card {
   background: $white;
   border: 1.5px solid $border;
-  border-radius: 16px;
+  border-radius: $r-md;
   padding: 1.1rem 1rem 1.25rem;
   text-align: center;
   transition: all $transition;
@@ -301,14 +292,14 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 
   &--current {
     border-color: rgba(192, 57, 43, .35);
-    background: linear-gradient(135deg, rgba(192, 57, 43, .04) 0%, rgba(230, 126, 34, .03) 100%);
+    background: linear-gradient(135deg, rgba(192, 57, 43, .04) 0%, rgba(212, 160, 23, .03) 100%);
     box-shadow: 0 4px 20px rgba(192, 57, 43, .13);
   }
 }
 
 .milestone__year-badge {
   display: inline-block;
-  font-family: 'Playfair Display', serif;
+  font-family: $font-serif;
   font-size: .72rem;
   font-weight: 700;
   letter-spacing: .1em;
@@ -316,7 +307,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   color: $red;
   background: rgba(192, 57, 43, .08);
   border: 1px solid rgba(192, 57, 43, .15);
-  border-radius: 20px;
+  border-radius: $r-pill;
   padding: .2rem .7rem;
   margin-bottom: .65rem;
 
@@ -328,7 +319,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 }
 
 .milestone__title {
-  font-family: 'Playfair Display', serif;
+  font-family: $font-serif;
   font-size: .92rem;
   font-weight: 700;
   color: $text;
@@ -350,10 +341,10 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   gap: .4rem;
   font-size: .7rem;
   font-weight: 600;
-  color: #16a34a;
+  color: $green;
   background: rgba(22, 163, 74, .08);
   border: 1px solid rgba(22, 163, 74, .2);
-  border-radius: 20px;
+  border-radius: $r-pill;
   padding: .22rem .65rem;
   margin-top: .75rem;
   letter-spacing: .04em;
@@ -364,7 +355,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #16a34a;
+  background: $green;
   animation: pulse-green 1.8s ease-in-out infinite;
 }
 

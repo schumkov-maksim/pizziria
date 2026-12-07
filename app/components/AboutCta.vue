@@ -66,8 +66,8 @@ onMounted(() => {
           </ul>
 
           <div class="cta__actions reveal-up" style="--delay:.15s">
-            <NuxtLink to="/#menu" class="cta__btn-primary">Speisekarte ansehen →</NuxtLink>
-            <NuxtLink to="/kontakt" class="cta__btn-secondary">Tisch reservieren</NuxtLink>
+            <NuxtLink to="/#menu" class="btn btn--light">Speisekarte ansehen →</NuxtLink>
+            <NuxtLink to="/kontakt" class="btn btn--ghost">Tisch reservieren</NuxtLink>
           </div>
         </div>
 
@@ -119,15 +119,11 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-$red:        #c0392b;
-$white:      #ffffff;
-$gold:       #fbbf24;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
 
 // ── Section — RED gradient background ────────────────────────
 .cta--pro {
-  background: linear-gradient(135deg, #5a0000 0%, #8b1c0e 30%, #c0392b 65%, #c0550a 100%);
-  padding: 6rem 0;
+  background: linear-gradient(135deg, $red-deep 0%, $red-dark 40%, $red 100%);
+  padding: $section-y 0;
   color: $white;
   position: relative;
   overflow: hidden;
@@ -178,21 +174,18 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 
 // ── Left content ──────────────────────────────────────────────
 .cta__eyebrow {
+  @include eyebrow;
   display: inline-block;
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
   color: rgba(255, 255, 255, .6);
   border: 1px solid rgba(255, 255, 255, .18);
-  border-radius: 20px;
+  border-radius: $r-pill;
   padding: .28rem .85rem;
   margin-bottom: 1.25rem;
 }
 
 .cta--pro h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-family: $font-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
   font-weight: 700;
   line-height: 1.15;
   margin-bottom: 1rem;
@@ -235,7 +228,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   justify-content: center;
   flex-shrink: 0;
 
-  svg { color: #fde68a; }
+  svg { color: $gold-light; }
 }
 
 // ── Buttons ───────────────────────────────────────────────────
@@ -246,45 +239,14 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   align-items: center;
 }
 
-.cta__btn-primary {
-  background: rgba(255, 255, 255, .12);
-  backdrop-filter: blur(6px);
-  border: 1.5px solid rgba(255, 255, 255, .3);
-  color: $white;
-  padding: .8rem 2rem;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: .95rem;
-  transition: all $transition;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-
-  &:hover {
-    background: rgba(255, 255, 255, .22);
-    border-color: rgba(255, 255, 255, .5);
-    transform: translateY(-2px);
-  }
-}
-
-.cta__btn-secondary {
-  color: rgba(255, 255, 255, .75);
-  font-size: .9rem;
-  font-weight: 500;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, .35);
-  padding: .5rem 0;
-  transition: opacity $transition;
-
-  &:hover { opacity: .7; }
-}
+// Buttons: globales .btn-System (btn--light / btn--ghost)
 
 // ── Rating card ───────────────────────────────────────────────
 .cta__card {
   background: rgba(255, 255, 255, .1);
   backdrop-filter: blur(16px);
   border: 1.5px solid rgba(255, 255, 255, .18);
-  border-radius: 24px;
+  border-radius: $r-lg;
   padding: 2rem;
   box-shadow: 0 8px 40px rgba(0, 0, 0, .15);
 }
@@ -299,7 +261,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 }
 
 .cta__rating-score {
-  font-family: 'Playfair Display', serif;
+  font-family: $font-serif;
   font-size: 3.5rem;
   font-weight: 700;
   line-height: 1;
@@ -314,7 +276,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   svg {
     width: 16px;
     height: 16px;
-    color: $gold;
+    color: $gold-light;
   }
 }
 
@@ -355,7 +317,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 
 .cta__review-stars {
   font-size: .72rem;
-  color: $gold;
+  color: $gold-light;
   margin-bottom: .25rem;
   letter-spacing: .05em;
 }
@@ -395,7 +357,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   color: rgba(255, 255, 255, .7);
   background: rgba(255, 255, 255, .07);
   border: 1px solid rgba(255, 255, 255, .12);
-  border-radius: 10px;
+  border-radius: $r-sm;
   padding: .55rem .5rem;
 
   svg { color: rgba(255, 255, 255, .6); }

@@ -83,19 +83,13 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-$red:        #c0392b;
-$dark:       #111111;
-$white:      #ffffff;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
 
 // ── Section — DARK background ─────────────────────────────────
 .values {
-  padding: 6rem 0;
   background: $dark;
 
   .section-title { color: $white; }
   .section-sub   { color: rgba(255, 255, 255, .45); }
-  .section-tag   { color: $red; }
 }
 
 // ── Grid with 1px dividers ────────────────────────────────────
@@ -104,7 +98,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   grid-template-columns: repeat(4, 1fr);
   gap: 1px;
   background: rgba(255, 255, 255, .07);
-  border-radius: 20px;
+  border-radius: $r-lg;
   overflow: hidden;
 }
 
@@ -127,7 +121,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   &__icon {
     width: 52px;
     height: 52px;
-    border-radius: 14px;
+    border-radius: $r-md;
     background: rgba(192, 57, 43, .12);
     border: 1px solid rgba(192, 57, 43, .25);
     display: flex;
@@ -144,7 +138,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   }
 
   h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: $font-serif;
     font-size: 1.1rem;
     margin-bottom: .6rem;
     color: $white;

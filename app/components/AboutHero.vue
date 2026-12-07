@@ -60,80 +60,8 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-$red:        #c0392b;
-$dark:       #111111;
-$white:      #ffffff;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
 
-// ── Hero section ─────────────────────────────────────────────
-.page-hero {
-  padding: 10rem 0 5rem;
-  background: $dark;
-  color: $white;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-
-  &__bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    z-index: 0;
-  }
-
-  // Default red radial overlay
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 30% 60%, rgba(192, 57, 43, .25) 0%, transparent 65%);
-    z-index: 1;
-  }
-
-  // When background image is present
-  &--img::before {
-    background:
-      linear-gradient(rgba(10, 10, 10, .82) 0%, rgba(10, 10, 10, .6) 100%),
-      radial-gradient(ellipse at 30% 60%, rgba(192, 57, 43, .4) 0%, transparent 60%);
-  }
-
-  .container {
-    position: relative;
-    z-index: 2;
-  }
-
-  h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 700;
-    margin-bottom: .65rem;
-  }
-
-  p {
-    opacity: .7;
-    font-size: 1.1rem;
-  }
-}
-
-// ── Breadcrumb ────────────────────────────────────────────────
-.breadcrumb {
-  display: flex;
-  justify-content: center;
-  gap: .5rem;
-  font-size: .85rem;
-  color: rgba(255, 255, 255, .5);
-  margin-bottom: 1.25rem;
-
-  a {
-    color: $red;
-    text-decoration: none;
-    transition: opacity $transition;
-    &:hover { opacity: .8; }
-  }
-}
+// .page-hero, .page-hero--img und .breadcrumb kommen aus main.scss
 
 // ── Stats strip ───────────────────────────────────────────────
 .page-hero__stats {
@@ -155,7 +83,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 
   strong {
     display: block;
-    font-family: 'Playfair Display', serif;
+    font-family: $font-serif;
     font-size: 2.4rem;
     font-weight: 700;
     color: $white;

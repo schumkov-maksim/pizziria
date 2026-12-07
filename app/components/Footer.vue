@@ -39,11 +39,6 @@
 </template>
 
 <style lang="scss">
-$dark:       #111111;
-$white:      #ffffff;
-$red:        #c0392b;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
-
 // ── Footer shell ─────────────────────────────────────────────
 .footer {
   background: $dark;
@@ -55,7 +50,8 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   display: grid;
   grid-template-columns: 1fr auto auto;
   gap: 3rem;
-  padding: 3.5rem 0 2.5rem;
+  padding-top: 3.5rem;
+  padding-bottom: 2.5rem;
   align-items: start;
 }
 
@@ -74,7 +70,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   align-items: center;
   gap: .45rem;
   color: $white;
-  font-family: 'Playfair Display', serif;
+  font-family: $font-serif;
   font-size: 1.25rem;
   font-weight: 700;
   text-decoration: none;

@@ -77,13 +77,6 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
 </template>
 
 <style lang="scss">
-$dark:       #111111;
-$white:      #ffffff;
-$cream:      #fdf8f2;
-$red:        #c0392b;
-$muted:      #777777;
-$border:     #e8e0d5;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
 
 // ── Overlay ──────────────────────────────────────────────────
 .cart-overlay {
@@ -121,7 +114,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   background: $dark;
   color: $white;
 
-  h3 { font-size: 1.1rem; font-weight: 600; }
+  h3 { font-family: $font-serif; font-size: 1.25rem; font-weight: 700; }
 }
 
 .cart-close {
@@ -202,7 +195,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
     transition: all $transition;
     flex-shrink: 0;
 
-    &:hover { background: #fee; color: $red; }
+    &:hover { background: $red-tint; color: $red; }
   }
 }
 
@@ -226,25 +219,13 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   align-items: center;
 
   strong {
-    font-family: 'Playfair Display', serif;
+    font-family: $font-serif;
     font-size: 1.4rem;
     color: $red;
   }
 }
 
-// ── Full-width button variant ─────────────────────────────────
-.btn--full {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: .85rem;
-  font-size: 1rem;
-  font-weight: 700;
-  font-family: inherit;
-  border-radius: 50px;
-  text-decoration: none;
-}
+// Buttons: globales .btn-System aus main.scss
 
 // ── Overlay transition ────────────────────────────────────────
 .overlay-fade-enter-active,

@@ -178,7 +178,7 @@ function submitOrder() {
           </div>
         </div>
 
-        <NuxtLink to="/#menu" class="btn btn--ghost co-back-btn"
+        <NuxtLink to="/#menu" class="btn btn--ghost btn--sm co-back-btn"
           >← Weiter einkaufen</NuxtLink
         >
       </div>
@@ -793,77 +793,33 @@ function submitOrder() {
     </Transition>
 
     <!-- ── Footer ── -->
-    <footer class="footer">
-      <div class="container footer__inner">
-        <div class="footer__brand">
-          <NuxtLink to="/" class="logo" style="margin-bottom: 0.5rem">
-            <span class="logo__icon">🍕</span>
-            <span class="logo__text">La Bella Pizza</span>
-          </NuxtLink>
-          <p>Pizzastraße 12, 12345 Musterstadt</p>
-        </div>
-        <nav class="footer__nav">
-          <NuxtLink to="/">Speisekarte</NuxtLink>
-          <NuxtLink to="/about">Über uns</NuxtLink>
-          <NuxtLink to="/kontakt">Kontakt</NuxtLink>
-        </nav>
-        <div class="footer__hours">
-          <strong>Öffnungszeiten</strong>
-          <span>Mo–Fr 11:00–22:00</span>
-          <span>Sa–So 12:00–23:00</span>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <div class="container">
-          © {{ new Date().getFullYear() }} La Bella Pizza
-        </div>
-      </div>
-    </footer>
+    <Footer />
   </div>
 </template>
 
 <style lang="scss">
-// ── Tokens ──────────────────────────────────────────────────
-$red: #c0392b;
-$red-dark: #922b21;
-$dark: #111111;
-$white: #ffffff;
-$cream: #fdf8f2;
-$text: #1a1a1a;
-$muted: #777777;
-$border: #e8e0d5;
-$green: #27ae60;
-$transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 // ── Page shell ───────────────────────────────────────────────
 .co-page {
-  background: #f7f4f0;
+  background: $cream;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 
-  > .footer {
-    margin-top: auto;
-  }
+  > .footer { margin-top: auto; }
 }
 
-// ── Header (reuses global .header classes) ───────────────────
+// ── Header (.header / .logo global aus main.scss) ───────────────────
 .co-header-inner {
+  @include container;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  height: $header-h;
   gap: 1.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
 }
 
-.co-back-btn {
-  border-color: rgba(255, 255, 255, 0.3);
-  font-size: 0.85rem;
-  white-space: nowrap;
-}
+
 
 // ── Checkout steps ───────────────────────────────────────────
 .checkout-steps {
@@ -930,7 +886,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   max-width: 420px;
   margin: 0 auto;
   background: $white;
-  border-radius: 20px;
+  border-radius: $r-lg;
   padding: 3rem 2.5rem;
   box-shadow: 0 8px 48px rgba(0, 0, 0, 0.12);
 
@@ -940,7 +896,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   h2 {
-    font-family: "Playfair Display", serif;
+    font-family: $font-serif;
     font-size: 1.6rem;
     margin-bottom: 0.5rem;
     color: $dark;
@@ -974,16 +930,16 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 .co-section {
   background: $white;
-  border-radius: 16px;
+  border-radius: $r-lg;
   padding: 2rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: $shadow-sm;
 }
 
 .co-section__title {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-family: "Playfair Display", serif;
+  font-family: $font-serif;
   font-size: 1.15rem;
   font-weight: 700;
   margin-bottom: 1.5rem;
@@ -1001,12 +957,12 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   justify-content: center;
   font-size: 0.75rem;
   font-weight: 700;
-  font-family: "Inter", sans-serif;
+  font-family: $font-sans;
   flex-shrink: 0;
 }
 
 .co-section__optional {
-  font-family: "Inter", sans-serif;
+  font-family: $font-sans;
   font-size: 0.75rem;
   font-weight: 500;
   color: $muted;
@@ -1027,7 +983,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   gap: 0.85rem;
   padding: 1rem 1.25rem;
   border: 2px solid $border;
-  border-radius: 12px;
+  border-radius: $r-md;
   background: $white;
   cursor: pointer;
   font-family: inherit;
@@ -1077,7 +1033,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 // ── Address / pickup info ────────────────────────────────────
 .delivery-address {
-  animation: revealUp 0.3s ease;
+  animation: fadeInUp 0.3s ease;
 }
 
 .info-banner {
@@ -1087,11 +1043,11 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   background: $cream;
   border: 1px solid $border;
   border-left: 3px solid $red;
-  border-radius: 10px;
+  border-radius: $r-sm;
   padding: 1rem 1.25rem;
   font-size: 0.875rem;
   line-height: 1.6;
-  animation: revealUp 0.3s ease;
+  animation: fadeInUp 0.3s ease;
 
   svg {
     flex-shrink: 0;
@@ -1101,69 +1057,13 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 // ── Form elements ────────────────────────────────────────────
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+// .form-row, .form-group, .input--error/.input--ok → main.scss
+.co-section .form-row {
   margin-bottom: 1rem;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
+  &:last-child { margin-bottom: 0; }
 }
 
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-
-  &--sm {
-    flex: 0 0 120px;
-  }
-
-  label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: $muted;
-  }
-
-  input,
-  select,
-  textarea {
-    border: 2px solid $border;
-    border-radius: 10px;
-    padding: 0.75rem 1rem;
-    font-size: 0.95rem;
-    font-family: inherit;
-    color: $text;
-    background: $white;
-    transition:
-      border-color $transition,
-      box-shadow $transition;
-    width: 100%;
-
-    &:focus {
-      outline: none;
-      border-color: $dark;
-      box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.06);
-    }
-  }
-
-  textarea {
-    resize: vertical;
-    min-height: 90px;
-  }
-}
-
-.input--error {
-  border-color: $red !important;
-  background: #fff8f8 !important;
-}
-.input--ok {
-  border-color: $green !important;
-}
+.form-group--sm { flex: 0 0 120px; }
 
 // ── Payment cards ────────────────────────────────────────────
 .payment-grid {
@@ -1185,7 +1085,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     gap: 0.85rem;
     padding: 1rem 1.1rem;
     border: 2px solid $border;
-    border-radius: 12px;
+    border-radius: $r-md;
     transition: all $transition;
     position: relative;
 
@@ -1228,7 +1128,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   &--active &__inner {
     border-color: $dark;
-    background: #f8f8f8;
+    background: $cream;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
 
@@ -1248,9 +1148,9 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   margin-top: 1.25rem;
   padding: 1.25rem;
   background: $cream;
-  border-radius: 12px;
+  border-radius: $r-md;
   border: 1px solid $border;
-  animation: revealUp 0.3s ease;
+  animation: fadeInUp 0.3s ease;
 }
 
 // ── AGB row ──────────────────────────────────────────────────
@@ -1298,9 +1198,9 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 // ── Mobile submit ────────────────────────────────────────────
 .co-submit-mobile {
   background: $white;
-  border-radius: 16px;
+  border-radius: $r-lg;
   padding: 1.5rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: $shadow-sm;
   display: none;
   flex-direction: column;
   gap: 1rem;
@@ -1314,7 +1214,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 .summary-inner {
   background: $dark;
-  border-radius: 20px;
+  border-radius: $r-lg;
   padding: 1.75rem;
   display: flex;
   flex-direction: column;
@@ -1323,7 +1223,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .summary-title {
-  font-family: "Playfair Display", serif;
+  font-family: $font-serif;
   font-size: 1.15rem;
   font-weight: 700;
   color: $white;
@@ -1394,7 +1294,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     &:hover {
       background: rgba(192, 57, 43, 0.3);
-      color: #ff9090;
+      color: $red-light;
     }
   }
 }
@@ -1465,54 +1365,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   gap: 0.3rem;
 }
 
-// ── Buttons (self-contained for this page) ───────────────────
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50px;
-  font-family: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all $transition;
-  border: 2px solid transparent;
-
-  &--primary {
-    background: $red;
-    color: $white;
-    padding: 0.65rem 1.5rem;
-    font-size: 0.9rem;
-    box-shadow: 0 4px 16px rgba(192, 57, 43, 0.35);
-
-    &:hover {
-      background: $red-dark;
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(192, 57, 43, 0.4);
-    }
-  }
-
-  &--ghost {
-    background: transparent;
-    color: $white;
-    border-color: rgba(255, 255, 255, 0.3);
-    padding: 0.5rem 1.1rem;
-    font-size: 0.85rem;
-
-    &:hover {
-      border-color: $white;
-    }
-  }
-
-  &--full {
-    width: 100%;
-  }
-
-  &--lg {
-    padding: 0.9rem 1.5rem;
-    font-size: 1rem;
-  }
-}
+// Buttons: globales .btn-System aus main.scss
 
 // ── Success screen ───────────────────────────────────────────
 .order-success {
@@ -1529,7 +1382,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 .success-card {
   background: $white;
-  border-radius: 24px;
+  border-radius: $r-lg;
   padding: 3rem 2.5rem;
   max-width: 480px;
   width: 100%;
@@ -1538,16 +1391,6 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-@keyframes modalIn {
-  from {
-    opacity: 0;
-    transform: scale(0.85) translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
 
 .success-icon {
   width: 80px;
@@ -1567,7 +1410,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .success-card h2 {
-  font-family: "Playfair Display", serif;
+  font-family: $font-serif;
   font-size: 1.8rem;
   margin-bottom: 0.5rem;
   color: $dark;
@@ -1587,7 +1430,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 .success-summary {
   background: $cream;
-  border-radius: 12px;
+  border-radius: $r-md;
   padding: 1rem 1.25rem;
   margin-bottom: 1.5rem;
   display: flex;
@@ -1624,14 +1467,6 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   animation: fadeIn 0.3s ease reverse;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
 
 // ── Section toggle transition ────────────────────────────────
 .sf-enter-active,
@@ -1644,108 +1479,6 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 .sf-leave-to {
   opacity: 0;
   transform: translateY(-6px);
-}
-
-@keyframes revealUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-// ── Header & Footer shared styles (self-contained) ───────────
-.header {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 900;
-  transition:
-    background $transition,
-    box-shadow $transition;
-
-  &.scrolled {
-    background: rgba(17, 17, 17, 0.95);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
-  }
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: $white;
-  font-family: "Playfair Display", serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  flex-shrink: 0;
-  text-decoration: none;
-
-  &__icon {
-    font-size: 1.6rem;
-  }
-}
-
-.footer {
-  background: #0d0d0d;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.875rem;
-
-  &__inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 3rem 2rem;
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    gap: 3rem;
-    align-items: start;
-  }
-
-  &__brand {
-    .logo {
-      color: $white;
-    }
-    p {
-      margin-top: 0.35rem;
-    }
-  }
-
-  &__nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-
-    a {
-      color: rgba(255, 255, 255, 0.5);
-      text-decoration: none;
-      transition: color $transition;
-      &:hover {
-        color: $white;
-      }
-    }
-  }
-
-  &__hours {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-
-    strong {
-      color: $white;
-      display: block;
-      margin-bottom: 0.25rem;
-    }
-  }
-
-  &__bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 1.25rem 0;
-    text-align: center;
-    font-size: 0.8rem;
-  }
 }
 
 // ── Responsive ───────────────────────────────────────────────
@@ -1773,9 +1506,6 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .co-section {
     padding: 1.5rem;
-  }
-  .form-row {
-    grid-template-columns: 1fr;
   }
   .form-group--sm {
     flex: unset;

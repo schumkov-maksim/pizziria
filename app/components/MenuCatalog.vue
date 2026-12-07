@@ -113,10 +113,16 @@ onUnmounted(() => {
   window.removeEventListener("keydown", onKeyDown);
   document.body.style.overflow = "";
 });
+
+// Bild nicht ladbar (z. B. Unsplash-Foto gelöscht) → <img> ausblenden,
+// damit der Platzhalter der Bildbox statt Alt-Text sichtbar ist.
+function onImgError(e: Event) {
+  ;(e.target as HTMLImageElement).style.visibility = 'hidden'
+}
 </script>
 
 <template>
-  <section ref="sectionRef" id="menu" class="catalog">
+  <section ref="sectionRef" id="menu" class="catalog section">
     <div class="container">
       <!-- Section head -->
       <div class="section-head reveal-up">
@@ -216,6 +222,7 @@ onUnmounted(() => {
                 :alt="p.name"
                 class="card__img"
                 loading="lazy"
+                @error="onImgError"
               />
               <span v-if="p.badge" class="card__badge">{{ p.badge }}</span>
             </div>
@@ -225,7 +232,7 @@ onUnmounted(() => {
               <div class="card__footer">
                 <span class="price">ab {{ fmt(p.base) }}</span>
                 <button
-                  class="card__order-btn"
+                  class="btn btn--primary btn--sm"
                   @click.stop="
                     openModal({
                       id: p.id,
@@ -257,6 +264,7 @@ onUnmounted(() => {
                 :alt="s.name"
                 class="card__img"
                 loading="lazy"
+                @error="onImgError"
               />
               <span v-if="s.badge" class="card__badge">{{ s.badge }}</span>
             </div>
@@ -266,7 +274,7 @@ onUnmounted(() => {
               <div class="card__footer">
                 <span class="price">{{ fmt(s.price) }}</span>
                 <button
-                  class="card__order-btn"
+                  class="btn btn--primary btn--sm"
                   @click.stop="
                     openModal({
                       id: s.id,
@@ -294,6 +302,7 @@ onUnmounted(() => {
                 :alt="d.name"
                 class="card__img"
                 loading="lazy"
+                @error="onImgError"
               />
               <span class="card__badge">{{ d.catLabel }}</span>
             </div>
@@ -305,7 +314,7 @@ onUnmounted(() => {
               <div class="card__footer">
                 <span class="price">{{ fmt(d.price) }}</span>
                 <button
-                  class="card__order-btn"
+                  class="btn btn--primary btn--sm"
                   @click.stop="
                     openModal({
                       id: d.id,
@@ -347,6 +356,7 @@ onUnmounted(() => {
               :src="modal.item.img"
               :alt="modal.item.name"
               class="modal__img"
+              @error="onImgError"
             />
             <div class="modal__img-overlay" />
           </div>
@@ -425,20 +435,10 @@ onUnmounted(() => {
 </template>
 
 <style lang="scss">
-$red: #c0392b;
-$red-dark: #922b21;
-$cream: #fdf8f2;
-$white: #ffffff;
-$dark: #111111;
-$muted: #777777;
-$border: #e8e0d5;
-$text: #222222;
-$transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 // ── Section ─────────────────────────────────────────────────
 .catalog {
   background: $cream;
-  padding: 5rem 0;
 }
 
 // ── Tab bar ──────────────────────────────────────────────────
@@ -446,12 +446,11 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   gap: 0.5rem;
   background: $white;
-  border-radius: 14px;
+  border-radius: $r-md;
   padding: 0.4rem;
   margin-bottom: 2.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: $shadow-sm;
   width: 100%;
-  margin-top: 20px;
   @media (max-width: 640px) {
     flex-direction: column;
   }
@@ -463,7 +462,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   gap: 0.55rem;
   padding: 0.7rem 1.6rem;
   border: none;
-  border-radius: 10px;
+  border-radius: $r-sm;
   background: transparent;
   font-family: inherit;
   font-size: 0.9rem;
@@ -485,7 +484,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     justify-content: center;
     background: rgba(0, 0, 0, 0.07);
     color: $muted;
-    border-radius: 50px;
+    border-radius: $r-pill;
     font-style: normal;
     font-size: 0.68rem;
     font-weight: 700;
@@ -526,7 +525,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 .stab {
   background: $white;
   border: 2px solid $border;
-  border-radius: 50px;
+  border-radius: $r-pill;
   padding: 0.4rem 1.1rem;
   font-size: 0.82rem;
   font-weight: 600;
@@ -556,9 +555,9 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 // ── Card ─────────────────────────────────────────────────────
 .card {
   background: $white;
-  border-radius: 12px;
+  border-radius: $r-lg;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: $shadow-md;
   transition:
     transform $transition,
     box-shadow $transition;
@@ -573,7 +572,29 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 
+// Platzhalter, falls ein Bild nicht lädt (siehe onImgError)
+%img-fallback {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(192, 57, 43, .08) 0%, transparent 60%),
+    $cream-2;
+
+  &::after {
+    content: '🍕';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    opacity: .35;
+    z-index: 0;
+  }
+
+  img { position: relative; z-index: 1; }
+}
+
 .card__img-wrap {
+  @extend %img-fallback;
   position: relative;
   height: 200px;
   overflow: hidden;
@@ -600,7 +621,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 0.25rem 0.65rem;
-  border-radius: 50px;
+  border-radius: $r-pill;
   box-shadow: 0 2px 8px rgba(192, 57, 43, 0.4);
 }
 
@@ -610,7 +631,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   flex-direction: column;
   h3 {
-    font-family: "Playfair Display", serif;
+    font-family: $font-serif;
     font-size: 1.2rem;
     margin-bottom: 0.35rem;
   }
@@ -632,7 +653,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .price {
-  font-family: "Playfair Display", serif;
+  font-family: $font-serif;
   font-weight: 700;
   font-size: 1.15rem;
   color: $red;
@@ -647,40 +668,9 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 0.15rem 0.5rem;
-  border-radius: 50px;
+  border-radius: $r-pill;
   margin-left: 0.4rem;
   vertical-align: middle;
-}
-
-// ── Bestellen button (on card) ────────────────────────────────
-.card__order-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  background: $red;
-  color: $white;
-  border: none;
-  border-radius: 50px;
-  padding: 0.45rem 1.1rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background $transition,
-    transform $transition,
-    box-shadow $transition;
-  box-shadow: 0 3px 10px rgba(192, 57, 43, 0.3);
-
-  &:hover {
-    background: $red-dark;
-    transform: translateY(-1px);
-    box-shadow: 0 5px 16px rgba(192, 57, 43, 0.4);
-  }
-  &:active {
-    transform: scale(0.97);
-  }
 }
 
 // ── Tab transitions ───────────────────────────────────────────
@@ -726,7 +716,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 .modal {
   position: relative;
   background: $white;
-  border-radius: 20px;
+  border-radius: $r-lg;
   width: min(480px, 100%);
   max-height: 90vh;
   overflow-y: auto;
@@ -763,10 +753,11 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 // ── Modal image ───────────────────────────────────────────────
 .modal__img-wrap {
+  @extend %img-fallback;
   position: relative;
   height: 220px;
   overflow: hidden;
-  border-radius: 20px 20px 0 0;
+  border-radius: $r-lg $r-lg 0 0;
 }
 
 .modal__img {
@@ -794,7 +785,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .modal__title {
-  font-family: "Playfair Display", serif;
+  font-family: $font-serif;
   font-size: 1.6rem;
   margin-bottom: 0.4rem;
 }
@@ -833,7 +824,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   align-items: center;
   gap: 0.1rem;
   border: 2px solid $border;
-  border-radius: 10px;
+  border-radius: $r-sm;
   padding: 0.55rem 0.85rem;
   cursor: pointer;
   transition: all $transition;
@@ -845,12 +836,12 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
     border-color: $red;
-    background: #fff5f4;
+    background: $red-tint;
   }
 
   &--active {
     border-color: $red;
-    background: #fff5f4;
+    background: $red-tint;
     box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
   }
 }
@@ -885,7 +876,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   align-items: center;
   gap: 0.75rem;
   border: 2px solid $border;
-  border-radius: 50px;
+  border-radius: $r-pill;
   padding: 0.25rem 0.5rem;
   transition: border-color $transition;
   &:focus-within {
@@ -942,48 +933,14 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .modal__price {
-  font-family: "Playfair Display", serif;
+  font-family: $font-serif;
   font-size: 1.75rem;
   font-weight: 700;
   color: $red;
   transition: all 0.2s;
 }
 
-// ── Primary button (used in modal) ────────────────────────────
-.btn--primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  background: $red;
-  color: $white;
-  border: none;
-  border-radius: 50px;
-  padding: 0.75rem 1.5rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background $transition,
-    transform $transition,
-    box-shadow $transition;
-  box-shadow: 0 4px 16px rgba(192, 57, 43, 0.35);
-  &:hover {
-    background: $red-dark;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(192, 57, 43, 0.45);
-  }
-  &:active {
-    transform: scale(0.97);
-  }
-}
-
-.btn--lg {
-  padding: 0.85rem 1.75rem;
-  font-size: 1rem;
-}
+// Buttons: globales .btn-System aus main.scss
 
 // ── Modal transition ──────────────────────────────────────────
 .modal-enter-active {
@@ -1004,22 +961,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   animation: modalOut 0.2s ease both;
 }
 
-@keyframes modalIn {
-  from {
-    opacity: 0;
-    transform: scale(0.9) translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-@keyframes modalOut {
-  to {
-    opacity: 0;
-    transform: scale(0.95) translateY(10px);
-  }
-}
+// @keyframes modalIn / modalOut → main.scss
 
 // ── Responsive ────────────────────────────────────────────────
 @media (max-width: 640px) {

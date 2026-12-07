@@ -1,0 +1,103 @@
+// ============================================================
+//  La Bella Pizza — Design Tokens
+//  Wird automatisch in jede <style lang="scss"> injiziert
+//  (siehe nuxt.config.ts → vite.css.preprocessorOptions).
+//  Darf KEIN CSS ausgeben – nur Variablen & Mixins.
+//  Farben synchron halten mit tailwind.config.js!
+// ============================================================
+
+// ── Farben ───────────────────────────────────────────────────
+$red:        #c0392b;
+$red-dark:   #922b21;
+$red-deep:   #5a1209;
+$red-light:  #e74c3c;
+$red-tint:   #fff5f4;   // heller Hintergrund für Fehler / aktive Chips
+
+$gold:       #d4a017;   // auf hellem Grund
+$gold-light: #f5c842;   // auf dunklem / rotem Grund
+
+$green:      #27ae60;
+$green-dark: #1a5632;
+$green-tint: #e8f8ef;
+
+$dark:       #111111;
+$dark-2:     #1c1c1c;
+$dark-3:     #2a2a2a;
+
+$cream:      #fdf8f2;
+$cream-2:    #f5ede0;
+
+$text:       #222222;
+$muted:      #777777;
+$border:     #e8e0d5;
+$white:      #ffffff;
+
+// ── Typografie ───────────────────────────────────────────────
+$font-serif: 'Playfair Display', Georgia, serif;
+$font-sans:  'Inter', system-ui, sans-serif;
+
+// ── Radien ───────────────────────────────────────────────────
+$r-sm:   10px;   // Inputs, Chips, kleine Badges
+$r-md:   14px;   // Kleine Karten, Icon-Boxen, Listen-Items, Panels
+$r-lg:   20px;   // Karten, Bilder, Modals, große Panels
+$r-pill: 50px;   // Buttons, Tags, Pills
+$r:      $r-md;  // Legacy-Alias
+
+// ── Schatten ─────────────────────────────────────────────────
+$shadow-sm:  0 2px 12px rgba(0, 0, 0, .06);
+$shadow-md:  0 4px 20px rgba(0, 0, 0, .08);
+$shadow-lg:  0 16px 48px rgba(0, 0, 0, .13);
+$shadow-xl:  0 24px 80px rgba(0, 0, 0, .18);
+$shadow-red: 0 4px 16px rgba(192, 57, 43, .35);
+$shadow-red-hover: 0 8px 24px rgba(192, 57, 43, .45);
+
+// ── Abstände & Layout ────────────────────────────────────────
+$container:      1200px;
+$header-h:       72px;
+$section-y:      6rem;
+$section-y-sm:   4rem;
+
+// ── Motion ───────────────────────────────────────────────────
+$ease:       cubic-bezier(.4, 0, .2, 1);
+$transition: .3s $ease;
+
+// ── Breakpoints ──────────────────────────────────────────────
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+
+// ── Mixins ───────────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin container {
+  max-width: $container;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@mixin section-padding {
+  padding: $section-y 0;
+}
+
+// Kleines Label über Überschriften (Tag / Eyebrow)
+@mixin eyebrow {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+@mixin card-hover($color: rgba(255, 255, 255, .07)) {
+  transition: background $transition;
+  &:hover { background: $color; }
+}

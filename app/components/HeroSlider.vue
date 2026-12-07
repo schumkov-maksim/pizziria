@@ -105,13 +105,6 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
-
-$red:        #c0392b;
-$red-dark:   #922b21;
-$white:      #ffffff;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
-
 /* ── Section wrapper ────────────────────────────────────── */
 .hero-slider {
   position: relative;
@@ -148,12 +141,14 @@ swiper-slide.slide {
 }
 
 .slide__content {
+  @include container;          /* gleiche Flucht wie Logo & Sections */
   position: relative;
   z-index: 2;
+  width: 100%;
   color: $white;
-  max-width: 660px;
-  padding-top: 72px; /* clear fixed header */
-  padding-left: clamp(1.25rem, 5vw, 4rem);
+  padding-top: $header-h;      /* clear fixed header */
+
+  > * { max-width: 660px; }
 }
 
 /* ── Slide text ─────────────────────────────────────────── */
@@ -161,17 +156,14 @@ swiper-slide.slide {
   display: inline-block;
   background: $red;
   color: $white;
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  @include eyebrow;
   padding: .35rem .9rem;
-  border-radius: 50px;
+  border-radius: $r-pill;
   margin-bottom: 1.25rem;
 }
 
 .slide__title {
-  font-family: 'Playfair Display', serif;
+  font-family: $font-serif;
   font-size: clamp(2.6rem, 6vw, 4.5rem);
   font-weight: 700;
   line-height: 1.12;
@@ -179,14 +171,14 @@ swiper-slide.slide {
   text-shadow: 0 2px 12px rgba(0, 0, 0, .3);
 
   em {
-    color: #f5c842;
+    color: $gold-light;
     font-style: italic;
   }
 }
 
 .slide__sub {
   font-size: 1.15rem;
-  font-weight: 300;
+  font-weight: 400;
   opacity: .9;
   margin-bottom: 2rem;
   max-width: 420px;
@@ -198,12 +190,8 @@ swiper-slide.slide {
   flex-wrap: wrap;
 }
 
-/* ── Reveal-up animation (triggered on active slide) ────── */
-.reveal-up {
-  opacity: 0;
-  transform: translateY(30px);
-}
-
+/* ── Reveal-up animation (triggered on active slide) ──────
+   Basis-.reveal-up + @keyframes revealUp kommen aus main.scss */
 swiper-slide.swiper-slide-active .reveal-up {
   animation: revealUp .7s ease both;
 }
@@ -212,44 +200,7 @@ swiper-slide.swiper-slide-active .slide__title { animation-delay: .25s; }
 swiper-slide.swiper-slide-active .slide__sub   { animation-delay: .40s; }
 swiper-slide.swiper-slide-active .slide__btns  { animation-delay: .55s; }
 
-@keyframes revealUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: translateY(0);     }
-}
-
-/* ── Buttons ────────────────────────────────────────────── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  padding: .8rem 1.8rem;
-  border-radius: 50px;
-  font-size: .95rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all $transition;
-
-  &--primary {
-    background: $red;
-    color: $white;
-    border: 2px solid $red;
-    box-shadow: 0 4px 20px rgba(192, 57, 43, .4);
-
-    &:hover { background: $red-dark; border-color: $red-dark; transform: translateY(-2px); }
-  }
-
-  &--ghost {
-    background: transparent;
-    color: $white;
-    border: 2px solid rgba(255, 255, 255, .65);
-
-    &:hover { background: rgba(255, 255, 255, .12); border-color: $white; transform: translateY(-2px); }
-  }
-
-  &:active { transform: scale(.97); }
-}
+/* Buttons: globales .btn-System aus main.scss */
 
 /* ── Arrows ─────────────────────────────────────────────── */
 .slider__arrow {

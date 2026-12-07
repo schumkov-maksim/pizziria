@@ -75,7 +75,7 @@ onMounted(() => {
   </section>
 
   <!-- ── Contact Section ── -->
-  <section class="contact-page">
+  <section class="contact-page section">
     <div class="container">
       <div class="contact-split reveal-up">
         <!-- Left: info panel -->
@@ -244,8 +244,8 @@ onMounted(() => {
                   placeholder="Max"
                   autocomplete="given-name"
                   :class="{
-                    'cf-error': errors.fname,
-                    'cf-ok': !errors.fname && form.fname,
+                    'input--error': errors.fname,
+                    'input--ok': !errors.fname && form.fname,
                   }"
                   @blur="validate('fname')"
                 />
@@ -260,8 +260,8 @@ onMounted(() => {
                   placeholder="Mustermann"
                   autocomplete="family-name"
                   :class="{
-                    'cf-error': errors.lname,
-                    'cf-ok': !errors.lname && form.lname,
+                    'input--error': errors.lname,
+                    'input--ok': !errors.lname && form.lname,
                   }"
                   @blur="validate('lname')"
                 />
@@ -279,8 +279,8 @@ onMounted(() => {
                   placeholder="max@beispiel.de"
                   autocomplete="email"
                   :class="{
-                    'cf-error': errors.email,
-                    'cf-ok': !errors.email && form.email,
+                    'input--error': errors.email,
+                    'input--ok': !errors.email && form.email,
                   }"
                   @blur="validate('email')"
                 />
@@ -319,14 +319,14 @@ onMounted(() => {
                 rows="5"
                 placeholder="Ihre Nachricht an uns…"
                 :class="{
-                  'cf-error': errors.message,
-                  'cf-ok': !errors.message && form.message,
+                  'input--error': errors.message,
+                  'input--ok': !errors.message && form.message,
                 }"
                 @blur="validate('message')"
               />
             </div>
 
-            <button type="submit" class="cf-submit">Nachricht senden →</button>
+            <button type="submit" class="btn btn--primary btn--lg btn--full">Nachricht senden →</button>
           </form>
 
           <!-- Success state -->
@@ -336,7 +336,7 @@ onMounted(() => {
               height="28"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#27ae60"
+              stroke="currentColor"
               stroke-width="2.5"
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -355,10 +355,10 @@ onMounted(() => {
   </section>
 
   <!-- ── Map section ── -->
-  <div class="map-section">
+  <div class="map-section section">
     <div class="container map-inner">
       <div class="map-info">
-        <p class="map-info__tag">Wo Sie uns finden</p>
+        <p class="section-tag">Wo Sie uns finden</p>
         <h3>Besuchen Sie uns</h3>
         <p>
           Pizzastraße 12<br />
@@ -370,7 +370,7 @@ onMounted(() => {
           href="https://www.google.com/maps/search/Pizzastraße+12,+Musterstadt"
           target="_blank"
           rel="noopener noreferrer"
-          class="cf-map-btn"
+          class="btn btn--ghost btn--sm"
         >
           <svg
             width="16"
@@ -401,94 +401,18 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-// ── Tokens ──────────────────────────────────────────────────
-$red: #c0392b;
-$red-dark: #922b21;
-$dark: #111111;
-$dark-2: #1a1a1a;
-$dark-3: #222222;
-$white: #ffffff;
-$cream: #fdf8f2;
-$text: #1a1a1a;
-$muted: #777777;
-$border: #e8e0d5;
-$green: #27ae60;
-$transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
-// ── Page Hero ────────────────────────────────────────────────
-.page-hero {
-  padding: 10rem 0 5rem;
-  background: $dark;
-  color: $white;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(
-        ellipse at 30% 60%,
-        rgba(192, 57, 43, 0.25) 0%,
-        transparent 65%
-      ),
-      radial-gradient(
-        ellipse at 70% 40%,
-        rgba(192, 57, 43, 0.15) 0%,
-        transparent 55%
-      );
-    z-index: 1;
-  }
-
-  .container {
-    position: relative;
-    z-index: 2;
-  }
-
-  h1 {
-    font-family: "Playfair Display", serif;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 700;
-    margin-bottom: 0.65rem;
-  }
-
-  p {
-    opacity: 0.7;
-    font-size: 1.1rem;
-  }
-}
-
-// ── Breadcrumb ───────────────────────────────────────────────
-.breadcrumb {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.5);
-  margin-bottom: 1.25rem;
-
-  a {
-    color: $red;
-    text-decoration: none;
-    transition: opacity $transition;
-    &:hover {
-      opacity: 0.8;
-    }
-  }
-}
+// .page-hero und .breadcrumb kommen aus main.scss
 
 // ── Contact Section ──────────────────────────────────────────
 .contact-page {
-  padding: 5rem 0;
-  background: #f7f4f0;
+  background: $cream;
 }
 
 .contact-split {
   display: grid;
   grid-template-columns: 380px 1fr;
-  border-radius: 24px;
+  border-radius: $r-lg;
   overflow: hidden;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.14);
 }
@@ -504,7 +428,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     margin-bottom: 2.5rem;
 
     h2 {
-      font-family: "Playfair Display", serif;
+      font-family: $font-serif;
       font-size: 1.75rem;
       color: $white;
       margin-bottom: 0.5rem;
@@ -533,7 +457,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   &__icon {
     width: 42px;
     height: 42px;
-    border-radius: 12px;
+    border-radius: $r-md;
     background: rgba(192, 57, 43, 0.15);
     border: 1px solid rgba(192, 57, 43, 0.25);
     display: flex;
@@ -598,7 +522,7 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   padding: 3rem 2.5rem;
 
   h2 {
-    font-family: "Playfair Display", serif;
+    font-family: $font-serif;
     font-size: 1.75rem;
     margin-bottom: 1.75rem;
     color: $text;
@@ -611,126 +535,30 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   gap: 1.1rem;
 }
 
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-
-  label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: $muted;
-  }
-
-  input,
-  select,
-  textarea {
-    border: 2px solid $border;
-    border-radius: 10px;
-    padding: 0.75rem 1rem;
-    font-size: 0.95rem;
-    font-family: inherit;
-    color: $text;
-    background: $white;
-    transition:
-      border-color $transition,
-      box-shadow $transition;
-    width: 100%;
-
-    &:focus {
-      outline: none;
-      border-color: $red;
-      box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.1);
-    }
-  }
-
-  textarea {
-    resize: vertical;
-    min-height: 140px;
-  }
-
-  select {
-    cursor: pointer;
-    appearance: auto;
-  }
-}
-
-.cf-error {
-  border-color: $red !important;
-  background: #fff8f8 !important;
-}
-.cf-ok {
-  border-color: $green !important;
-}
-
-.cf-submit {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 0.9rem 1.5rem;
-  background: $red;
-  color: $white;
-  border: none;
-  border-radius: 50px;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all $transition;
-  box-shadow: 0 4px 16px rgba(192, 57, 43, 0.35);
-
-  &:hover {
-    background: $red-dark;
-    transform: translateY(-1px);
-    box-shadow: 0 8px 24px rgba(192, 57, 43, 0.4);
-  }
-
-  &:active {
-    transform: translateY(0);
-  }
-}
+// .form-row, .form-group, .input--error/.input--ok und .btn → main.scss
+.contact-form textarea { min-height: 140px; }
 
 .form-success {
-  background: #d5f5e3;
+  background: $green-tint;
   border: 2px solid $green;
-  border-radius: 12px;
+  border-radius: $r-md;
   padding: 1.75rem 1.5rem;
-  color: #1a5632;
+  color: $green-dark;
   font-weight: 600;
   text-align: center;
   line-height: 1.65;
-  animation: revealUp 0.4s ease;
+  animation: fadeInUp 0.4s ease;
 
   svg {
     display: block;
     margin: 0 auto 0.75rem;
-  }
-}
-
-@keyframes revealUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    color: $green;
   }
 }
 
 // ── Map section ──────────────────────────────────────────────
 .map-section {
   background: $dark-2;
-  padding: 5rem 0;
 }
 
 .map-inner {
@@ -740,18 +568,9 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   align-items: center;
 }
 
-.map-info__tag {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: $red;
-  margin-bottom: 0.75rem;
-}
-
 .map-info {
   h3 {
-    font-family: "Playfair Display", serif;
+    font-family: $font-serif;
     font-size: 1.8rem;
     color: $white;
     margin-bottom: 0.75rem;
@@ -766,28 +585,9 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 
-.cf-map-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.4rem;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50px;
-  color: $white;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all $transition;
-
-  &:hover {
-    border-color: $white;
-    background: rgba(255, 255, 255, 0.08);
-  }
-}
-
 .map-visual {
   background: $dark-3;
-  border-radius: 16px;
+  border-radius: $r-md;
   height: 280px;
   display: flex;
   align-items: center;
@@ -864,14 +664,6 @@ $transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   .contact-info-col,
   .contact-form-col {
     padding: 2rem 1.5rem;
-  }
-
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-
-  .page-hero {
-    padding: 8rem 0 4rem;
   }
 }
 </style>

@@ -60,14 +60,14 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section ref="sectionRef" class="offers">
+  <section ref="sectionRef" class="offers section section--dark">
     <div class="container">
 
       <!-- Section header -->
       <div class="offers__head reveal-up">
         <div>
           <span class="section-tag">Aktuelle Angebote</span>
-          <h2 class="section-title" style="color:#fff; text-align:left; margin-bottom:0">
+          <h2 class="section-title">
             Spare mit unseren Deals
           </h2>
         </div>
@@ -112,7 +112,7 @@ onUnmounted(() => {
             </div>
           </div>
 
-          <NuxtLink to="/#menu" class="btn btn--primary">Jetzt bestellen</NuxtLink>
+          <NuxtLink to="/#menu" class="btn btn--primary offer-card__btn">Jetzt bestellen</NuxtLink>
         </div>
 
         <!-- ② Familien-Deal -->
@@ -131,7 +131,7 @@ onUnmounted(() => {
             Einfach zusammenstellen und genießen.
           </p>
 
-          <NuxtLink to="/#menu" class="btn--outline-offer">Zusammenstellen</NuxtLink>
+          <NuxtLink to="/#menu" class="btn btn--ghost btn--sm offer-card__btn">Zusammenstellen</NuxtLink>
         </div>
 
         <!-- ③ Mittags-Menü -->
@@ -149,7 +149,7 @@ onUnmounted(() => {
             Pizza + Salat + Getränk nach Wahl – das perfekte Mittagessen zu einem fairen Preis.
           </p>
 
-          <NuxtLink to="/#menu" class="btn--outline-offer">Zum Menü</NuxtLink>
+          <NuxtLink to="/#menu" class="btn btn--ghost btn--sm offer-card__btn">Zum Menü</NuxtLink>
         </div>
 
         <!-- ④ Studenten-Rabatt -->
@@ -165,7 +165,7 @@ onUnmounted(() => {
             Ausweis vorzeigen oder Code online anfragen.
           </p>
 
-          <NuxtLink to="/kontakt" class="btn--outline-offer">Code anfragen</NuxtLink>
+          <NuxtLink to="/kontakt" class="btn btn--ghost btn--sm offer-card__btn">Code anfragen</NuxtLink>
         </div>
 
       </div><!-- /offers__grid -->
@@ -174,17 +174,11 @@ onUnmounted(() => {
 </template>
 
 <style lang="scss">
-$red:        #c0392b;
-$white:      #ffffff;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
 
 // ── Section wrapper ─────────────────────────────────────────
 .offers {
-  background: #111111;
-  padding: 5rem 0;
   position: relative;
   overflow: hidden;
-  color: $white;
 
   // Subtle radial glow top-left
   &::before {
@@ -204,9 +198,9 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 3.5rem;
 
-  .section-tag { color: $red; }
+  .section-title { margin-bottom: 0; }
 }
 
 .offers__sub {
@@ -224,7 +218,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   grid-template-columns: 1.45fr 1fr 1fr 1fr;
   gap: 1px;
   background: rgba(255, 255, 255, .07);
-  border-radius: 20px;
+  border-radius: $r-lg;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, .07);
 }
@@ -257,7 +251,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   background: rgba(255, 255, 255, .07);
   color: rgba(255, 255, 255, .45);
   border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 50px;
+  border-radius: $r-pill;
   font-size: .7rem;
   font-weight: 700;
   letter-spacing: .08em;
@@ -268,7 +262,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   &--live {
     background: rgba(192, 57, 43, .2);
     border-color: rgba(192, 57, 43, .5);
-    color: #ff9090;
+    color: $red-light;
 
     &::before {
       content: '';
@@ -288,7 +282,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 
 // ── Discount figure ─────────────────────────────────────────
 .offer-card__discount {
-  font-family: 'Playfair Display', serif;
+  font-family: $font-serif;
   font-size: 4rem;
   font-weight: 700;
   color: $white;
@@ -300,7 +294,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 
 // ── Title & description ──────────────────────────────────────
 .offer-card__title {
-  font-family: 'Playfair Display', serif;
+  font-family: $font-serif;
   font-size: 1.15rem;
   font-weight: 700;
   color: $white;
@@ -328,36 +322,17 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 }
 
 .offer-new {
-  font-family: 'Playfair Display', serif;
+  font-family: $font-serif;
   font-size: 1.9rem;
   font-weight: 700;
   color: $white;
   line-height: 1;
 }
 
-// ── Outline button (cards) ───────────────────────────────────
-.btn--outline-offer {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, .18);
-  color: rgba(255, 255, 255, .6);
-  background: transparent;
-  border-radius: 50px;
-  padding: .6rem 1.4rem;
-  font-size: .875rem;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  transition: all $transition;
-  text-decoration: none;
+// ── Card button (globales .btn + Ausrichtung) ────────────────
+.offer-card__btn {
   margin-top: auto;
-
-  &:hover {
-    border-color: rgba(255, 255, 255, .5);
-    color: $white;
-    background: rgba(255, 255, 255, .06);
-  }
+  align-self: flex-start;
 }
 
 // ── Countdown ────────────────────────────────────────────────
@@ -373,12 +348,12 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   align-items: center;
   background: rgba(255, 255, 255, .06);
   border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 10px;
+  border-radius: $r-sm;
   padding: .65rem .9rem;
   min-width: 58px;
 
   span {
-    font-family: 'Playfair Display', serif;
+    font-family: $font-serif;
     font-size: 1.6rem;
     font-weight: 700;
     color: $white;

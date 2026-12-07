@@ -41,7 +41,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
       </nav>
 
       <!-- Actions -->
-      <div class="flex items-center gap-3">
+      <div class="header__actions">
         <!-- Cart button -->
         <button class="cart-btn" aria-label="Warenkorb öffnen" @click="cart.toggleCart()">
           <span class="cart-btn__icon">🛒</span>
@@ -67,56 +67,16 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </template>
 
 <style lang="scss">
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
-
-// Design-system tokens
-$red:        #c0392b;
-$red-dark:   #922b21;
-$dark:       #111111;
-$white:      #ffffff;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
-
-/* ── Header shell ───────────────────────────────────────── */
-.header {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 900;
-  transition: background $transition, box-shadow $transition;
-
-  &.scrolled {
-    background: rgba(17, 17, 17, .95);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 2px 24px rgba(0, 0, 0, .4);
-  }
-}
+// .header (Shell) und .logo liegen in main.scss — hier nur Header-spezifisches.
 
 /* ── Inner flex row ─────────────────────────────────────── */
 .header__inner {
+  @include container;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  height: $header-h;
   gap: 1.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-/* ── Logo ───────────────────────────────────────────────── */
-.logo {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  color: $white;
-  font-family: 'Playfair Display', serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  letter-spacing: .3px;
-  flex-shrink: 0;
-  text-decoration: none;
-
-  &__icon { font-size: 1.6rem; }
 }
 
 /* ── Nav ────────────────────────────────────────────────── */
@@ -155,6 +115,13 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   }
 }
 
+/* ── Actions ────────────────────────────────────────────── */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
 /* ── Cart button ────────────────────────────────────────── */
 .cart-btn {
   display: flex;
@@ -163,18 +130,18 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   background: $red;
   color: $white;
   border: none;
-  border-radius: 50px;
+  border-radius: $r-pill;
   padding: .5rem 1rem;
   font-size: .85rem;
   font-weight: 600;
   cursor: pointer;
   transition: all $transition;
-  box-shadow: 0 4px 12px rgba(192, 57, 43, .35);
+  box-shadow: $shadow-red;
 
   &:hover {
     background: $red-dark;
     transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(192, 57, 43, .45);
+    box-shadow: $shadow-red-hover;
   }
 
   &__icon { font-size: 1rem; }
@@ -226,7 +193,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 
   .nav {
     position: absolute;
-    top: 72px;
+    top: $header-h;
     left: 0;
     right: 0;
     background: rgba(17, 17, 17, .97);

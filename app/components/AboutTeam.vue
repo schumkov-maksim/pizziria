@@ -24,7 +24,7 @@ const team: TeamMember[] = [
       { icon: 'clock', text: '28 Jahre Erfahrung' },
       { icon: 'location', text: 'Neapel, Italien' },
     ],
-    gradA: '#7b1800', gradB: '#c0392b', gradC: '#e67e22',
+    gradA: '#5a1209', gradB: '#922b21', gradC: '#c0392b',
   },
   {
     initials: 'SR',
@@ -35,7 +35,7 @@ const team: TeamMember[] = [
       { icon: 'clock', text: '20 Jahre im Betrieb' },
       { icon: 'phone', text: 'Kundenservice' },
     ],
-    gradA: '#0a1f36', gradB: '#1a3a5c', gradC: '#2980b9',
+    gradA: '#111111', gradB: '#2a2a2a', gradC: '#922b21',
   },
   {
     initials: 'LB',
@@ -46,7 +46,7 @@ const team: TeamMember[] = [
       { icon: 'clock', text: '15 Jahre Küche' },
       { icon: 'location', text: 'Mailand, Italien' },
     ],
-    gradA: '#280733', gradB: '#4a1259', gradC: '#8e44ad',
+    gradA: '#5a1209', gradB: '#922b21', gradC: '#d4a017',
   },
   {
     initials: 'AM',
@@ -57,7 +57,7 @@ const team: TeamMember[] = [
       { icon: 'clock', text: '8 Jahre dabei' },
       { icon: 'location', text: 'Musterstadt' },
     ],
-    gradA: '#042818', gradB: '#0a4a2a', gradC: '#27ae60',
+    gradA: '#1c1c1c', gradB: '#2a2a2a', gradC: '#d4a017',
   },
 ]
 
@@ -134,18 +134,9 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-$red:        #c0392b;
-$cream:      #fdf8f2;
-$white:      #ffffff;
-$dark:       #111111;
-$text:       #222222;
-$muted:      #777777;
-$border:     #e8e0d5;
-$transition: .35s cubic-bezier(.4, 0, .2, 1);
 
 // ── Section ──────────────────────────────────────────────────
 .team {
-  padding: 7rem 0;
   background: $cream;
 }
 
@@ -158,15 +149,15 @@ $transition: .35s cubic-bezier(.4, 0, .2, 1);
 // ── Card ──────────────────────────────────────────────────────
 .team-card {
   background: $white;
-  border-radius: 22px;
+  border-radius: $r-lg;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, .07);
+  box-shadow: $shadow-md;
   transition: all $transition;
   position: relative;
   border: 1.5px solid transparent;
 
   &:hover {
-    box-shadow: 0 16px 48px rgba(0, 0, 0, .13);
+    box-shadow: $shadow-lg;
     transform: translateY(-8px);
     border-color: rgba(192, 57, 43, .15);
   }
@@ -197,7 +188,7 @@ $transition: .35s cubic-bezier(.4, 0, .2, 1);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Playfair Display', serif;
+    font-family: $font-serif;
     font-size: 1.4rem;
     font-weight: 700;
     color: $text;
@@ -220,7 +211,7 @@ $transition: .35s cubic-bezier(.4, 0, .2, 1);
     background: rgba(0, 0, 0, .25);
     backdrop-filter: blur(6px);
     border: 1px solid rgba(255, 255, 255, .18);
-    border-radius: 20px;
+    border-radius: $r-pill;
     padding: .22rem .75rem;
   }
 
@@ -231,7 +222,7 @@ $transition: .35s cubic-bezier(.4, 0, .2, 1);
   }
 
   h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: $font-serif;
     font-size: 1.2rem;
     font-weight: 700;
     color: $text;
@@ -241,7 +232,7 @@ $transition: .35s cubic-bezier(.4, 0, .2, 1);
   &__divider {
     width: 36px;
     height: 2px;
-    background: linear-gradient(90deg, $red, #e67e22);
+    background: linear-gradient(90deg, $red, $gold);
     border-radius: 2px;
     margin: 0 auto .85rem;
   }

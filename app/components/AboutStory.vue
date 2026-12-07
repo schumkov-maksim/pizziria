@@ -56,7 +56,7 @@ onMounted(() => {
         </p>
         <NuxtLink
           to="/#menu"
-          class="btn btn--primary reveal-up"
+          class="btn btn--primary story__cta reveal-up"
           style="--delay:.5s"
         >
           Jetzt bestellen →
@@ -68,13 +68,6 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-$red:        #c0392b;
-$cream:      #fdf8f2;
-$dark:       #111111;
-$muted:      #777777;
-$border:     #e8e0d5;
-$white:      #ffffff;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
 
 // ── Section ──────────────────────────────────────────────────
 .story {
@@ -98,8 +91,8 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   width: 100%;
   aspect-ratio: 4/5;
   object-fit: cover;
-  border-radius: 20px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, .18);
+  border-radius: $r-lg;
+  box-shadow: $shadow-xl;
   transition: transform .4s ease;
 
   .story__img-wrap:hover & {
@@ -113,17 +106,17 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   right: -1.25rem;
   background: $dark;
   color: $white;
-  border-radius: 16px;
+  border-radius: $r-md;
   padding: 1rem 1.25rem;
   text-align: center;
   box-shadow: 0 12px 48px rgba(0, 0, 0, .18);
 
   strong {
     display: block;
-    font-family: 'Playfair Display', serif;
+    font-family: $font-serif;
     font-size: 2rem;
     font-weight: 700;
-    color: #d4a017;
+    color: $gold;
     line-height: 1;
   }
 
@@ -152,35 +145,14 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   padding: .75rem 1.25rem;
   margin: 1.5rem 0;
   background: $cream;
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 $r-sm $r-sm 0;
   font-style: italic;
   font-size: 1.05rem;
   color: $dark;
   line-height: 1.6;
 }
 
-// ── Button ────────────────────────────────────────────────────
-.btn--primary {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  background: $red;
-  color: $white;
-  border-radius: 50px;
-  padding: .75rem 1.75rem;
-  font-size: .9rem;
-  font-weight: 600;
-  text-decoration: none;
-  margin-top: 1.5rem;
-  transition: all $transition;
-  box-shadow: 0 4px 16px rgba(192, 57, 43, .35);
-
-  &:hover {
-    background: darken($red, 8%);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(192, 57, 43, .45);
-  }
-}
+.story__cta { margin-top: 1.5rem; }
 
 // ── Responsive ────────────────────────────────────────────────
 @media (max-width: 1024px) {

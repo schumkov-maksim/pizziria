@@ -42,7 +42,7 @@ const benefits = [
       <!-- Left: text + list -->
       <div class="benefits__text">
         <span class="section-tag reveal-up">Warum La Bella?</span>
-        <h2 class="section-title reveal-up" style="--delay:.1s; text-align:left">
+        <h2 class="section-title reveal-up" style="--delay:.1s">
           Qualität,<br>die man schmeckt
         </h2>
         <p class="benefits__intro reveal-up" style="--delay:.2s">
@@ -85,12 +85,6 @@ const benefits = [
 </template>
 
 <style lang="scss">
-$red:        #c0392b;
-$cream:      #fdf8f2;
-$white:      #ffffff;
-$dark:       #111111;
-$muted:      #777777;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
 
 // ── Section ──────────────────────────────────────────────────
 .benefits {
@@ -131,8 +125,8 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   align-items: flex-start;
   padding: 1rem 1.25rem;
   background: $white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+  border-radius: $r-md;
+  box-shadow: $shadow-sm;
   transition: box-shadow $transition, transform $transition;
 
   &:hover {
@@ -141,7 +135,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   }
 
   &__num {
-    font-family: 'Playfair Display', serif;
+    font-family: $font-serif;
     font-size: 1.4rem;
     font-weight: 700;
     color: $red;
@@ -166,8 +160,8 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   width: 100%;
   aspect-ratio: 4/5;
   object-fit: cover;
-  border-radius: 20px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, .25);
+  border-radius: $r-lg;
+  box-shadow: $shadow-xl;
   transition: transform .4s ease;
 }
 
@@ -175,7 +169,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   position: absolute;
   bottom: -1rem; left: -1.5rem;
   background: $white;
-  border-radius: 14px;
+  border-radius: $r-md;
   padding: 1rem 1.4rem;
   box-shadow: 0 12px 48px rgba(0, 0, 0, .18);
   display: flex;
@@ -183,7 +177,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   gap: .2rem;
 
   &-num   {
-    font-family: 'Playfair Display', serif;
+    font-family: $font-serif;
     font-size: 1.4rem; font-weight: 700; color: $dark;
   }
   &-label { font-size: .78rem; color: $muted; }

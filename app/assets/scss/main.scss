@@ -1,8 +1,17 @@
 // ============================================================
 //  La Bella Pizza — Global Design System
+//  Tokens ($red, $r-lg, Mixins …) kommen aus _tokens.scss und
+//  werden automatisch injiziert (nuxt.config.ts).
+//
+//  Hier stehen NUR Bausteine, die von mehreren Seiten/Komponenten
+//  genutzt werden. Komponenten definieren diese Klassen NICHT neu.
 // ============================================================
 
-// ── Local fonts (Inter) ──────────────────────────────────────
+// ── Fonts ────────────────────────────────────────────────────
+// Playfair Display (Google) — einzige externe Schrift
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+
+// Inter — lokal
 @font-face {
   font-family: 'Inter';
   src: url('~/assets/Fonts/inter-v20-latin-regular.woff2') format('woff2');
@@ -39,54 +48,6 @@
   font-display: swap;
 }
 
-// Playfair Display — loaded via Google Fonts (no local file yet)
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
-
-// ── Variables ────────────────────────────────────────────────
-$red:        #c0392b;
-$red-dark:   #922b21;
-$red-light:  #e74c3c;
-$gold:       #d4a017;
-$dark:       #111111;
-$dark-2:     #1c1c1c;
-$dark-3:     #2a2a2a;
-$cream:      #fdf8f2;
-$cream-2:    #f5ede0;
-$text:       #222222;
-$muted:      #777777;
-$border:     #e8e0d5;
-$white:      #ffffff;
-$r:          12px;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
-
-// ── Mixins ───────────────────────────────────────────────────
-@mixin flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@mixin flex-between {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-@mixin container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-@mixin section-padding {
-  padding: 5rem 0;
-}
-
-@mixin card-hover($color: rgba(255, 255, 255, .07)) {
-  transition: background $transition;
-  &:hover { background: $color; }
-}
-
 // ── Reset & base ─────────────────────────────────────────────
 *, *::before, *::after {
   box-sizing: border-box;
@@ -97,11 +58,12 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: $font-sans;
   font-size: 16px;
   color: $text;
   background: $white;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 a { text-decoration: none; color: inherit; }
@@ -113,7 +75,7 @@ button { font-family: inherit; cursor: pointer; }
   @include container;
 }
 
-// ── Scroll reveal ─────────────────────────────────────────────
+// ── Scroll reveal ────────────────────────────────────────────
 .reveal-up {
   opacity: 0;
   transform: translateY(32px);
@@ -126,30 +88,347 @@ button { font-family: inherit; cursor: pointer; }
   }
 }
 
-// ── Section shared ────────────────────────────────────────────
-.section { padding: 6rem 0; }
+// ── Keyframes (einmalig, global) ─────────────────────────────
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(.9) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes modalOut {
+  to { opacity: 0; transform: scale(.95) translateY(10px); }
+}
+
+// ============================================================
+//  Sections
+// ============================================================
+.section { padding: $section-y 0; }
+
+// Zentrierter Kopf über einer Section (Tag + Titel + Untertitel)
+.section-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 3.5rem;
+
+  .section-sub { margin: 0 auto; }
+}
 
 .section-tag {
+  @include eyebrow;
   display: inline-block;
   color: $red;
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .15em;
-  text-transform: uppercase;
   margin-bottom: .75rem;
 }
 
 .section-title {
-  font-family: 'Playfair Display', serif;
+  font-family: $font-serif;
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   font-weight: 700;
   line-height: 1.2;
+  color: $dark;
   margin-bottom: .75rem;
 }
 
 .section-sub {
   color: $muted;
   font-size: 1rem;
+  line-height: 1.7;
   max-width: 520px;
-  margin: 0 auto;
+}
+
+// Variante für dunkle Sections
+.section--dark {
+  background: $dark;
+  color: $white;
+
+  .section-title { color: $white; }
+  .section-sub   { color: rgba(255, 255, 255, .45); }
+}
+
+// ============================================================
+//  Buttons
+//  .btn + Variante (--primary | --ghost | --light | --outline)
+//  + optional Größe (--sm | --lg) und --full
+// ============================================================
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .8rem 1.8rem;
+  border: 2px solid transparent;
+  border-radius: $r-pill;
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background $transition, border-color $transition, color $transition,
+              transform $transition, box-shadow $transition;
+
+  &:hover  { transform: translateY(-2px); }
+  &:active { transform: scale(.97); }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  // Rot — Hauptaktion
+  &--primary {
+    background: $red;
+    border-color: $red;
+    color: $white;
+    box-shadow: $shadow-red;
+
+    &:hover {
+      background: $red-dark;
+      border-color: $red-dark;
+      box-shadow: $shadow-red-hover;
+    }
+  }
+
+  // Transparent mit hellem Rand — auf dunklem/rotem Grund
+  &--ghost {
+    background: transparent;
+    border-color: rgba(255, 255, 255, .4);
+    color: $white;
+
+    &:hover {
+      background: rgba(255, 255, 255, .1);
+      border-color: $white;
+    }
+  }
+
+  // Weiß — Hauptaktion auf rotem Grund
+  &--light {
+    background: $white;
+    border-color: $white;
+    color: $red;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .15);
+
+    &:hover {
+      background: $cream;
+      border-color: $cream;
+      color: $red-dark;
+    }
+  }
+
+  // Dunkler Rand — Nebenaktion auf hellem Grund
+  &--outline {
+    background: transparent;
+    border-color: $border;
+    color: $text;
+
+    &:hover {
+      border-color: $red;
+      color: $red;
+    }
+  }
+
+  &--sm {
+    padding: .45rem 1.1rem;
+    font-size: .82rem;
+  }
+
+  &--lg {
+    padding: .95rem 2rem;
+    font-size: 1rem;
+  }
+
+  &--full { width: 100%; }
+}
+
+// ============================================================
+//  Header-Shell & Logo
+//  (global, weil auch /kasse ohne Layout sie nutzt)
+// ============================================================
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 900;
+  transition: background $transition, box-shadow $transition;
+
+  &.scrolled {
+    background: rgba(17, 17, 17, .95);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 2px 24px rgba(0, 0, 0, .4);
+  }
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: $white;
+  font-family: $font-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: .3px;
+  flex-shrink: 0;
+  text-decoration: none;
+
+  &__icon { font-size: 1.6rem; }
+}
+
+// ============================================================
+//  Page-Hero (Unterseiten: Über uns, Kontakt …)
+// ============================================================
+.page-hero {
+  padding: calc(#{$header-h} + 6rem) 0 5rem;
+  background: $dark;
+  color: $white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(192, 57, 43, .25) 0%, transparent 65%),
+      radial-gradient(ellipse at 70% 40%, rgba(192, 57, 43, .15) 0%, transparent 55%);
+    z-index: 1;
+  }
+
+  // Mit Hintergrundbild
+  &--img::before {
+    background:
+      linear-gradient(rgba(10, 10, 10, .82) 0%, rgba(10, 10, 10, .6) 100%),
+      radial-gradient(ellipse at 30% 60%, rgba(192, 57, 43, .4) 0%, transparent 60%);
+  }
+
+  > .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    font-family: $font-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: .65rem;
+  }
+
+  p {
+    opacity: .7;
+    font-size: 1.1rem;
+  }
+
+  @media (max-width: $bp-sm) {
+    padding: calc(#{$header-h} + 3.5rem) 0 4rem;
+  }
+}
+
+.breadcrumb {
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  font-size: .85rem;
+  color: rgba(255, 255, 255, .5);
+  margin-bottom: 1.25rem;
+
+  a {
+    color: $red;
+    transition: opacity $transition;
+    &:hover { opacity: .8; }
+  }
+}
+
+// ============================================================
+//  Formulare (Kontakt + Kasse)
+// ============================================================
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+
+  label {
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: $muted;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    border: 2px solid $border;
+    border-radius: $r-sm;
+    padding: .75rem 1rem;
+    font-family: inherit;
+    font-size: .95rem;
+    color: $text;
+    background: $white;
+    transition: border-color $transition, box-shadow $transition;
+
+    &:focus {
+      outline: none;
+      border-color: $red;
+      box-shadow: 0 0 0 4px rgba(192, 57, 43, .1);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  select {
+    cursor: pointer;
+    appearance: auto;
+  }
+}
+
+// Validierungs-Zustände
+.input--error {
+  border-color: $red !important;
+  background: $red-tint !important;
+}
+
+.input--ok {
+  border-color: $green !important;
 }

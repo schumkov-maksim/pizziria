@@ -128,7 +128,7 @@ const DRINKS: Drink[] = [
     id: 3005, name: 'Espresso',
     desc: 'Doppelter Espresso, stark & aromatisch', price: 2.50, vol: '60 ml',
     cat: 'hot', catLabel: 'Heiß',
-    img: 'https://images.unsplash.com/photo-1597284237773-0ac491099f28?w=400&q=80&fit=crop',
+    img: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400&q=80&fit=crop',
   },
   {
     id: 3006, name: 'Bier vom Fass',

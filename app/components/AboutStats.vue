@@ -42,10 +42,6 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-$red:        #c0392b;
-$dark:       #111111;
-$white:      #ffffff;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
 
 // ── Section ──────────────────────────────────────────────────
 .about-stats {
@@ -58,7 +54,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   grid-template-columns: repeat(4, 1fr);
   gap: 1px;
   background: rgba(255, 255, 255, .06);
-  border-radius: 20px;
+  border-radius: $r-lg;
   overflow: hidden;
 }
 
@@ -72,7 +68,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   &:hover { background: rgba(192, 57, 43, .07); }
 
   &__num {
-    font-family: 'Playfair Display', serif;
+    font-family: $font-serif;
     font-size: 3.5rem;
     font-weight: 700;
     color: $white;

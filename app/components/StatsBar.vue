@@ -70,10 +70,6 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-$dark:       #111111;
-$white:      #ffffff;
-$red:        #c0392b;
-$transition: .3s cubic-bezier(.4, 0, .2, 1);
 
 /* ── Bar wrapper ────────────────────────────────────────── */
 .stats-bar {
@@ -88,9 +84,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
+  @include container;
 }
 
 /* ── Single stat ────────────────────────────────────────── */
@@ -115,7 +109,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 }
 
 .stat__num {
-  font-family: 'Playfair Display', serif;
+  font-family: $font-serif;
   font-size: 3rem;
   font-weight: 700;
   line-height: 1;
@@ -123,7 +117,7 @@ $transition: .3s cubic-bezier(.4, 0, .2, 1);
 }
 
 .stat__suffix {
-  font-family: 'Playfair Display', serif;
+  font-family: $font-serif;
   font-size: 1.6rem;
   font-weight: 600;
   color: $red;
